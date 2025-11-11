@@ -64,9 +64,21 @@ public class AutenticacionService {
         
         System.out.print("Nombre completo: ");
         String nombre = scanner.nextLine();
+
+        while(!nombreValido(nombre)){
+            System.out.println("\n❌ Nombre inválido. No puede estar vacío.");
+            System.out.print("Por favor, ingrese un nombre válido: ");
+            nombre = scanner.nextLine();
+        }
         
         System.out.print("DNI: ");
         String dni = scanner.nextLine();
+
+        while(!validarDNI(dni)){
+            System.out.println("\n❌ DNI inválido. Debe contener solo números y tener entre 6 y 9 dígitos.");
+            System.out.print("Por favor, ingrese un DNI válido: ");
+            dni = scanner.nextLine();
+        }
         
         if (buscarPaciente(dni) != null || buscarMedico(dni) != null) {
             System.out.println("\n❌ El DNI ya está registrado en el sistema.");
@@ -78,19 +90,43 @@ public class AutenticacionService {
         
         System.out.print("Teléfono: ");
         String telefono = scanner.nextLine();
+
+        while(!validarTelefono(telefono)){
+            System.out.println("\n❌ Teléfono inválido. Debe contener solo números y puede incluir +, -, (, ), y espacios.");
+            System.out.print("Por favor, ingrese un teléfono válido: ");
+            telefono = scanner.nextLine();
+        }
         
         System.out.print("Email: ");
         String email = scanner.nextLine();
         
+        while (!validarEmail(email)){
+            System.out.println("\n❌ Email inválido. Por favor, ingrese un email válido.");
+            System.out.print("Email: ");
+            email = scanner.nextLine();
+        }
+        
         String contrasena = "";
         boolean contrasenasCoinciden = false;
+
+
         
         while (!contrasenasCoinciden) {
             System.out.print("Crear contraseña: ");
             contrasena = scanner.nextLine();
+            while (!validarContrasena(contrasena)){
+                System.out.println("\n❌ Contraseña inválida. Debe tener al menos 6 caracteres.");
+                System.out.print("Por favor, ingrese una contraseña válida: ");
+                contrasena = scanner.nextLine();
+            }
             
             System.out.print("Confirmar contraseña: ");
             String confirmarContrasena = scanner.nextLine();
+            while (!validarContrasena(confirmarContrasena)){
+                System.out.println("\n❌ Contraseña inválida. Debe tener al menos 6 caracteres.");
+                System.out.print("Por favor, ingrese una contraseña válida: ");
+                confirmarContrasena = scanner.nextLine();
+            }
             
             if (contrasena.equals(confirmarContrasena)) {
                 contrasenasCoinciden = true;
@@ -159,5 +195,44 @@ public class AutenticacionService {
     public String getTipoUsuario() {
         return tipoUsuario;
     }
+
+    public boolean validarDNI(String dni) {
+        if (dni == null || !dni.matches("^[0-9]{6,9}$")) {
+        return false;
+        }
+        return true;
+    }
+
+    public boolean validarEmail(String email) {
+        if (email == null || !email.matches("^[\\w.-]+@[\\w.-]+\\.\\w{2,}$")) {
+            return false;
+        }
+        return true;
+    }
+
+    public boolean validarTelefono(String telefono) {
+        if (telefono == null || !telefono.matches("^[0-9+\\-() ]{7,15}$")) {
+            return false;
+        }
+        return true;
+    }
+
+    public boolean validarContrasena(String contrasena) {
+        if (contrasena == null || contrasena.length() < 6) {
+            return false;
+        }
+        return true;
+    }
+
+    public boolean nombreValido(String nombre) {
+        if (nombre == null || nombre.trim().isEmpty()) {
+            return false;
+        }
+        return true;
+    }
+
+
 }
+
+
 
