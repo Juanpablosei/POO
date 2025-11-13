@@ -12,7 +12,7 @@ public class MenuService {
         System.out.println("\n╔════════════════════════════════════════╗");
         System.out.println("║      SISTEMA DE GESTIÓN DE TURNOS     ║");
         System.out.println("╚════════════════════════════════════════╝");
-        System.out.println("1. Iniciar Sesión");
+        System.out.println("\n1. Iniciar Sesión");
         System.out.println("2. Registrarse (Nuevo Paciente)");
         System.out.println("0. Salir");
         System.out.print("\nSeleccione una opción: ");
@@ -78,11 +78,11 @@ public class MenuService {
     }
 
     public void mostrarMensajeError(String mensaje) {
-        System.out.println("\n❌ " + mensaje);
+        System.out.println("\nERROR: " + mensaje);
     }
 
     public void mostrarMensajeExito(String mensaje) {
-        System.out.println("\n✓ " + mensaje);
+        System.out.println("\n" + mensaje);
     }
 
     public void mostrarMensajeDespedida() {
@@ -90,7 +90,7 @@ public class MenuService {
     }
 
     public void mostrarOpcionInvalida() {
-        System.out.println("\n❌ Opción inválida. Intente nuevamente.");
+        System.out.println("\nERROR: Opción inválida. Intente nuevamente.");
     }
 }
 

@@ -14,10 +14,13 @@ public class Paciente extends Persona {
         this.historiaClinica = historiaClinica;
     }
 
-    public void solicitarTurno(Agenda agenda, Medico medico, String fecha, String hora) {
+    public boolean solicitarTurno(Agenda agenda, Medico medico, String fecha, String hora) {
         Turno nuevoTurno = new Turno(fecha, hora, this, medico);
-        agenda.agregarTurno(nuevoTurno);
-        System.out.println("Turno solicitado exitosamente.");
+        boolean agregado = agenda.agregarTurno(nuevoTurno);
+        if (agregado) {
+            System.out.println("Turno solicitado exitosamente.");
+        }
+        return agregado;
     }
 
     @Override

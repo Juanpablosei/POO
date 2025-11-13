@@ -73,7 +73,7 @@ public class Sistema {
 
             if (opcion == 0) {
                 Utilidades.limpiarPantalla();
-                System.out.println("\n✓ Sesión cerrada correctamente.");
+                System.out.println("\nSesión cerrada correctamente.");
                 System.out.println("Volviendo al menú principal...");
                 Utilidades.pausar();
             }

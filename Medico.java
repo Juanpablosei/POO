@@ -35,11 +35,11 @@ public class Medico extends Persona {
         ArrayList<Turno> turnos = agenda.buscarTurnosPorMedico(this);
         
         if (turnos.isEmpty()) {
-            System.out.println("\n📅 No tiene turnos asignados en este momento.");
-            System.out.println("\nℹ️  Los pacientes pueden solicitar turnos con usted.");
+            System.out.println("\nNo tiene turnos asignados en este momento.");
+            System.out.println("\nLos pacientes pueden solicitar turnos con usted.");
             System.out.println("   Cuando lo hagan, aparecerán aquí.");
         } else {
-            System.out.println("\n📋 Total de turnos: " + turnos.size());
+            System.out.println("\nTotal de turnos: " + turnos.size());
             for (Turno turno : turnos) {
                 turno.mostrarDatos();
             }

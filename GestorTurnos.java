@@ -1,5 +1,9 @@
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 
 public class GestorTurnos {
     private Agenda agenda;
@@ -28,12 +32,36 @@ public class GestorTurnos {
             return;
         }
 
-        System.out.print("Fecha (DD/MM/AAAA): ");
-        String fecha = scanner.nextLine();
-        System.out.print("Hora (HH:MM): ");
-        String hora = scanner.nextLine();
+        String fecha = "";
+        boolean fechaValida = false;
+        while (!fechaValida) {
+            System.out.print("Fecha (DD/MM/AAAA): ");
+            fecha = scanner.nextLine();
+            if (validarFecha(fecha)) {
+                fechaValida = true;
+            } else {
+                System.out.println("\nERROR: Fecha inválida. Debe tener el formato DD/MM/AAAA y ser una fecha válida.");
+                System.out.println("La fecha no puede ser anterior a hoy.");
+            }
+        }
+        
+        String hora = "";
+        boolean horaValida = false;
+        while (!horaValida) {
+            System.out.print("Hora (HH:MM): ");
+            hora = scanner.nextLine();
+            if (validarHora(hora)) {
+                horaValida = true;
+            } else {
+                System.out.println("\nERROR: Hora inválida. Debe tener el formato HH:MM (24 horas).");
+                System.out.println("Ejemplo: 09:00, 14:30, 18:45");
+            }
+        }
 
-        paciente.solicitarTurno(agenda, medico, fecha, hora);
+        boolean exito = paciente.solicitarTurno(agenda, medico, fecha, hora);
+        if (!exito) {
+            System.out.println("\nADVERTENCIA: No se pudo crear el turno. Verifique que no haya conflictos de horarios.");
+        }
     }
 
     public void verTurnosPaciente(Paciente paciente) {
@@ -51,11 +79,11 @@ public class GestorTurnos {
         }
         
         if (misTurnos.isEmpty()) {
-            System.out.println("\n📅 No tiene turnos activos en este momento.");
-            System.out.println("\nℹ️  Puede solicitar un turno desde el menú principal.");
+            System.out.println("\nNo tiene turnos activos en este momento.");
+            System.out.println("\nPuede solicitar un turno desde el menú principal.");
             System.out.println("   Opción: 1. Solicitar Turno");
         } else {
-            System.out.println("\n📋 Total de turnos activos: " + misTurnos.size());
+            System.out.println("\nTotal de turnos activos: " + misTurnos.size());
             for (Turno turno : misTurnos) {
                 turno.mostrarDatos();
             }
@@ -114,6 +142,60 @@ public class GestorTurnos {
             }
         }
         System.out.println("================================");
+    }
+    
+    private boolean validarFecha(String fecha) {
+        if (fecha == null || fecha.trim().isEmpty()) {
+            return false;
+        }
+        
+        // Validar formato DD/MM/AAAA
+        if (!fecha.matches("^\\d{2}/\\d{2}/\\d{4}$")) {
+            return false;
+        }
+        
+        try {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            LocalDate fechaIngresada = LocalDate.parse(fecha, formatter);
+            LocalDate hoy = LocalDate.now();
+            
+            // Validar que la fecha no sea anterior a hoy
+            if (fechaIngresada.isBefore(hoy)) {
+                return false;
+            }
+            
+            return true;
+        } catch (DateTimeParseException e) {
+            return false;
+        }
+    }
+    
+    private boolean validarHora(String hora) {
+        if (hora == null || hora.trim().isEmpty()) {
+            return false;
+        }
+        
+        // Validar formato HH:MM
+        if (!hora.matches("^\\d{2}:\\d{2}$")) {
+            return false;
+        }
+        
+        try {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
+            LocalTime horaIngresada = LocalTime.parse(hora, formatter);
+            
+            // Validar que la hora esté en el rango válido (00:00 a 23:59)
+            int horas = horaIngresada.getHour();
+            int minutos = horaIngresada.getMinute();
+            
+            if (horas < 0 || horas > 23 || minutos < 0 || minutos > 59) {
+                return false;
+            }
+            
+            return true;
+        } catch (DateTimeParseException e) {
+            return false;
+        }
     }
 }
 
