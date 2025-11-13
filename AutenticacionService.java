@@ -23,7 +23,7 @@ public class AutenticacionService {
         Utilidades.limpiarPantalla();
         mostrarDatosPrueba();
         System.out.println("\n╔════════════════════════════════════════╗");
-        System.out.println("║           INICIO DE SESIÓN             ║");
+        System.out.println("║            INICIO DE SESIÓN            ║");
         System.out.println("╚════════════════════════════════════════╝");
 
         while (intentos < MAX_INTENTOS) {

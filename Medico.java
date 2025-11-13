@@ -28,7 +28,7 @@ public class Medico extends Persona {
 
     public void verTurnosAsignados(Agenda agenda) {
         System.out.println("\n╔════════════════════════════════════════╗");
-        System.out.println("║     TURNOS ASIGNADOS AL DR/DRA.       ║");
+        System.out.println("║     TURNOS ASIGNADOS AL DR/DRA.        ║");
         System.out.println("║     " + String.format("%-35s", getNombre()) + "║");
         System.out.println("╚════════════════════════════════════════╝");
         

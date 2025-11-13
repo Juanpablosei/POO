@@ -10,8 +10,12 @@ public class MenuService {
     public int mostrarMenuInicial() {
         Utilidades.limpiarPantalla();
         System.out.println("\n╔════════════════════════════════════════╗");
-        System.out.println("║      SISTEMA DE GESTIÓN DE TURNOS     ║");
+        System.out.println("║      SISTEMA DE GESTIÓN DE TURNOS      ║");
         System.out.println("╚════════════════════════════════════════╝");
+        System.out.println("\nIntegrantes del equipo:");
+        System.out.println("Sei Juan Pablo");
+        System.out.println("Meynet Luca");
+        System.out.println("Arévalo Christopher");
         System.out.println("\n1. Iniciar Sesión");
         System.out.println("2. Registrarse (Nuevo Paciente)");
         System.out.println("0. Salir");
@@ -25,7 +29,7 @@ public class MenuService {
     public int mostrarMenuAdministrador(String nombreUsuario) {
         Utilidades.limpiarPantalla();
         System.out.println("\n╔════════════════════════════════════════╗");
-        System.out.println("║   SISTEMA DE GESTIÓN DE TURNOS        ║");
+        System.out.println("║   SISTEMA DE GESTIÓN DE TURNOS         ║");
         System.out.println("║   Usuario: " + String.format("%-28s", nombreUsuario) + "║");
         System.out.println("╚════════════════════════════════════════╝");
         System.out.println("1. Registrar Paciente");
@@ -45,7 +49,7 @@ public class MenuService {
     public int mostrarMenuMedico(String nombreUsuario) {
         Utilidades.limpiarPantalla();
         System.out.println("\n╔════════════════════════════════════════╗");
-        System.out.println("║   SISTEMA DE GESTIÓN DE TURNOS        ║");
+        System.out.println("║   SISTEMA DE GESTIÓN DE TURNOS         ║");
         System.out.println("║   Usuario: " + String.format("%-28s", nombreUsuario) + "║");
         System.out.println("╚════════════════════════════════════════╝");
         System.out.println("1. Ver Mis Turnos Asignados");
@@ -62,7 +66,7 @@ public class MenuService {
     public int mostrarMenuPaciente(String nombreUsuario) {
         Utilidades.limpiarPantalla();
         System.out.println("\n╔════════════════════════════════════════╗");
-        System.out.println("║   SISTEMA DE GESTIÓN DE TURNOS        ║");
+        System.out.println("║   SISTEMA DE GESTIÓN DE TURNOS         ║");
         System.out.println("║   Usuario: " + String.format("%-28s", nombreUsuario) + "║");
         System.out.println("╚════════════════════════════════════════╝");
         System.out.println("1. Solicitar Turno");
